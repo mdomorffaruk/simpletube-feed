@@ -1,0 +1,12 @@
+# Development / build artifacts — never commit these.
+node_modules/
+dist/
+tests/
+*.zip
+build/
+*.log
+.DS_Store
+security.zip
+
+# The paid Pro plugin is closed-source and MUST never be published here.
+pro/

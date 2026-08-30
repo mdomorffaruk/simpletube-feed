@@ -1,0 +1,43 @@
+name: Build & Release SimpleTube Feed Lite
+
+# Builds the installable Lite plugin ZIP from source and attaches it to a
+# GitHub Release whenever a version tag is pushed (e.g. `git tag v1.0.0`).
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: PHP syntax check
+        run: |
+          for f in $(find . -name '*.php' -not -path './.git/*'); do php -l "$f"; done
+
+      - name: Build Lite ZIP
+        run: |
+          VERSION=$(grep -oP "Version:\s*\K[0-9.]+" simpletube-feed.php | head -1)
+          VERSION="${VERSION:-1.0.0}"
+          echo "version=$VERSION" >> "$GITHUB_ENV"
+          rm -rf /tmp/build
+          mkdir -p /tmp/build
+          rsync -a \
+            --exclude '.git' --exclude '.gitignore' --exclude '*.md' \
+            --exclude '.github' --exclude 'docs' --exclude 'tests' \
+            ./ /tmp/build/simpletube-feed/
+          (cd /tmp/build && zip -rq "simpletube-feed-lite-$VERSION.zip" simpletube-feed)
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: /tmp/build/simpletube-feed-lite-*.zip
+          generate_release_notes: true

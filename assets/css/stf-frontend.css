@@ -1,0 +1,162 @@
+/**
+ * SimpleTube Feed Lite - frontend styles.
+ *
+ * Designed to inherit the host theme's colors/sizes where possible while
+ * providing sensible defaults. Scope everything under .stf-*.
+ */
+
+.stf-feed {
+	--stf-gap: 1rem;
+	box-sizing: border-box;
+	margin: 0 0 1.5rem;
+}
+
+.stf-feed *,
+.stf-feed *::before,
+.stf-feed *::after {
+	box-sizing: border-box;
+}
+
+.stf-heading {
+	margin: 0 0 1rem;
+	font-size: 1.25rem;
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+/* Grid layout */
+.stf-grid {
+	display: grid;
+	grid-template-columns: repeat(1, 1fr);
+	gap: var(--stf-gap);
+}
+
+@media (min-width: 480px) {
+	.stf-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 820px) {
+	.stf-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media (min-width: 1100px) {
+	.stf-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+/* List layout */
+.stf-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.75rem;
+}
+
+.stf-list .stf-item__link {
+	display: grid;
+	grid-template-columns: 96px 1fr;
+	gap: 0.875rem;
+	align-items: center;
+}
+
+@media (min-width: 480px) {
+	.stf-list .stf-item__link {
+		grid-template-columns: 140px 1fr;
+	}
+}
+
+/* Shared item styles */
+.stf-item__link {
+	display: block;
+	text-decoration: none;
+	color: inherit;
+}
+
+.stf-item__link:hover {
+	opacity: 0.92;
+}
+
+.stf-thumb {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: 8px;
+	aspect-ratio: 16 / 9;
+	background: rgba(128, 128, 128, 0.15);
+}
+
+.stf-thumb__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border: 0;
+}
+
+/* Play-button placeholder shown when no thumbnail is available. */
+.stf-thumb__placeholder {
+	display: block;
+	position: absolute;
+	inset: 0;
+	background: currentColor;
+	opacity: 0.08;
+}
+
+.stf-thumb__placeholder::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 0;
+	height: 0;
+	border-style: solid;
+	border-width: 16px 0 16px 28px;
+	border-color: transparent transparent transparent currentColor;
+	transform: translate(-50%, -50%);
+	opacity: 0.35;
+}
+
+.stf-title {
+	display: block;
+	margin-top: 0.5rem;
+	font-size: 0.9375rem;
+	line-height: 1.35;
+	font-weight: 600;
+	word-break: break-word;
+}
+
+.stf-list .stf-title {
+	margin-top: 0;
+	font-size: 0.95rem;
+}
+
+.stf-date {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 0.8rem;
+	opacity: 0.7;
+}
+
+.stf-list .stf-date {
+	grid-column: 2;
+	margin-top: 0;
+}
+
+/* Error / fallback state */
+.stf-feed--error {
+	padding: 1rem 1.25rem;
+	border: 1px solid currentColor;
+	border-radius: 8px;
+	opacity: 0.85;
+}
+
+.stf-error {
+	margin: 0;
+	font-size: 0.9rem;
+}
